@@ -52,6 +52,7 @@ func (e filteredEnv) LogValue() slog.Value {
 				strings.HasPrefix(key, "GPU_"),
 				strings.HasPrefix(key, "HSA_"),
 				strings.HasPrefix(key, "GGML_"),
+				strings.HasPrefix(key, "AMD_"),
 				slices.Contains([]string{
 					"PATH",
 					"LD_LIBRARY_PATH",
@@ -429,7 +430,7 @@ func StartRunner(ollamaEngine bool, modelPath string, gpuLibs []string, out io.W
 	}
 
 	slog.Info("starting runner", "cmd", cmd)
-	slog.Debug("subprocess", "", filteredEnv(cmd.Env))
+	slog.Debug("subprocess", "filteredEnv", filteredEnv(cmd.Env))
 
 	if err = cmd.Start(); err != nil {
 		return nil, 0, err
